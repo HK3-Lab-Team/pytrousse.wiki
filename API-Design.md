@@ -12,20 +12,19 @@ There can be an Apply class which takes a callable object and the axis
 Similarly to histolab’s filters, operations can be chained together by means of a special object Compose, which takes all the operations to perform in a list and then applies all of them one after another.
 
 ### Operations not yet implemented (they require to access to the df attribute directly)
-pd.to_timedelta()
-pd.to_datetime()
-pd.DataFrame().astype()
-pd.merge()
-pd.DataFrame().groupby
-pd.DataFrame().apply
-Copy
-to_csv()
-to_file()  [shelve]
-drop
+- pd.to_timedelta()
+- pd.to_datetime()
+- pd.DataFrame().astype()
+- pd.merge()
+- pd.DataFrame().groupby
+- pd.DataFrame().apply
+- Copy
+- to_csv()
+- to_file()  [shelve]
+- drop
 
-pd.to_numeric()  ???
-pd.DataFrame().set_index() ???
-
+- pd.to_numeric()  ???
+- pd.DataFrame().set_index() ???
 
 
 
@@ -33,9 +32,9 @@ pd.DataFrame().set_index() ???
 
 ### Module functions:
 
-read_csv(path, sep, metadata_cols, feature_cols) [1a]
-nan_percentage_threshold attribute used in many_nan_columns → as parameter
-read_dataset(path, metadata_cols, feature_cols) [1c]
+- read_csv(path, sep, metadata_cols, feature_cols) [1a]
+- nan_percentage_threshold attribute used in many_nan_columns → as parameter
+- read_dataset(path, metadata_cols, feature_cols) [1c]
 Read path and reconstruct the Dataset with its Operations history
 Pay attention to metadata_cols
 
@@ -64,10 +63,10 @@ It requires a method (like ‘is_similar`, not `__eq__` ) to verify if two Featu
 - operations_history [3a]
 
 ## Example
-
+```
 Def add_operation(self,  feat_op: FeatureOperation):
     Self._operations_history += feat_op
-
+```
 
 
 # feature_operation module
@@ -89,6 +88,7 @@ _keep” (columns to keep both in private and public df). Returns the anonymized
 
 ## Example
 
+```
 Class FeatureOperation(Protocol):
     Column : type
     Result_column : type
@@ -96,22 +96,22 @@ Class FeatureOperation(Protocol):
     @abstractmethod
     def is_similar(self, other):
         raise NotImplementedError
-
-
+```
+```
 Class Fillna(FeatureOperation):
     Init(self, column, result_column=None, fill_value=’--’)
         self.column = column
         self.result_column = result_column
         self.fill_value = fill_value
 
-Def __call__(self, dfinfo):
-    filled_df =  dfinfo.fillna(self.column)
-    filled_df.add_operation(self) 
-    return filled_df
+    Def __call__(self, dfinfo):
+        filled_df =  dfinfo.fillna(self.column)
+        filled_df.add_operation(self) 
+        return filled_df
 
+```
 
-
-
+```
 Class OperationsList():
     init():
         Self.operations = []
@@ -123,14 +123,15 @@ Class OperationsList():
     __iadd__(feat_op: FeatureOperation)
         self.operations.append(feat_op)
 
-
+```
 
 
 # Scripts for usecases
-
+```
 transformations = Compose([Fillna(.....), Operation(...)])
 dataset = read_csv(.....)
 
 encoded_dataset = OneHotEncoder(...)(dataset)
 
 Preprocessed_dataset = transformations(encoded_dataset)
+```
