@@ -2,7 +2,9 @@
 
 ## 1. Data loading/saving
   a. The system must be able to load raw data from a CSV file / pandas DataFrame.
+
   b. The system must be able to save to disk the data with the associated preprocessing operations that have been performed on that data.
+
   c. The system must be able to read the preprocessed data from disk along with the previously performed preprocessing operations.
 
 ## 2. Columns handling
