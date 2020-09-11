@@ -4,7 +4,7 @@
 <ol type="a">
   <li>The system must be able to load raw data from a CSV file / pandas DataFrame.</li>
   <li>The system must be able to save to disk the data with the associated preprocessing operations that have been performed on that data.</li>
-  <li>The system must be able to read the preprocessed data from disk along with the previously performed preprocessing operations.</li>
+  <li>The system must be able to read the preprocessed data from disk along with the previously performed preprocessing operations. (NOTE: See how sklearn does this part because if we save the info as json, we should also write code to validate the schema. Try to avoid this)</li>
 </ol>
 
 ## 2. Columns handling
