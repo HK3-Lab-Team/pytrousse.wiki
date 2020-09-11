@@ -1,22 +1,16 @@
 # PyTrousse functional requirements
 
 ## 1. Data loading/saving
-a. The system must be able to load raw data from a CSV file / pandas DataFrame.
-
-b. The system must be able to save to disk the data with the associated preprocessing operations that have been performed on that data.
-
-c. The system must be able to read the preprocessed data from disk along with the previously performed preprocessing operations.
+  a. The system must be able to load raw data from a CSV file / pandas DataFrame.
+  b. The system must be able to save to disk the data with the associated preprocessing operations that have been performed on that data.
+  c. The system must be able to read the preprocessed data from disk along with the previously performed preprocessing operations.
 
 ## 2. Columns handling
-a. The system must be able to distinguish between metadata columns and feature columns.
-
-b. The system must be able to categorize columns depending on their type, i.e. numerical columns, categorical columns, boolean columns, string columns, mixed columns.
-
-c. The system must be able to identify columns that contain a lot of missing values (more than 99.9% of the total number of samples by default).
-
-d. The system must be able to identify columns that contain the very same value.
-
-e. The system must be able to identify columns with the same name.
+  a. The system must be able to distinguish between metadata columns and feature columns.
+  b. The system must be able to categorize columns depending on their type, i.e. numerical columns, categorical columns, boolean columns, string columns, mixed columns.
+  c. The system must be able to identify columns that contain a lot of missing values (more than 99.9% of the total number of samples by default).
+  d. The system must be able to identify columns that contain the very same value.
+  e. The system must be able to identify columns with the same name.
 
 ## 3. Preprocessing
 a. The system must be able to store the preprocessing operations performed on the data, with a reference to the name of the column(s) the operation has been performed on, the name of the resulting column(s), the type of operation performed. In case encoding is performed, the system must also store the type of encoding used and a map from the encoded values to the original values.
