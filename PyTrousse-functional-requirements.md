@@ -8,21 +8,28 @@
 </ol>
 
 ## 2. Columns handling
-  a. The system must be able to distinguish between metadata columns and feature columns.
-  b. The system must be able to categorize columns depending on their type, i.e. numerical columns, categorical columns, boolean columns, string columns, mixed columns.
-  c. The system must be able to identify columns that contain a lot of missing values (more than 99.9% of the total number of samples by default).
-  d. The system must be able to identify columns that contain the very same value.
-  e. The system must be able to identify columns with the same name.
+<ol type="a">
+  <li> The system must be able to distinguish between metadata columns and feature columns.</li>
+  <li>The system must be able to categorize columns depending on their type, i.e. numerical columns, categorical columns, boolean columns, string columns, mixed columns.</li>
+  <li>The system must be able to identify columns that contain a lot of missing values (more than 99.9% of the total number of samples by default).</li>
+  <li>The system must be able to identify columns that contain the very same value.</li>
+  <li>The system must be able to identify columns with the same name.</li>
+</ol>
 
 ## 3. Preprocessing
-a. The system must be able to store the preprocessing operations performed on the data, with a reference to the name of the column(s) the operation has been performed on, the name of the resulting column(s), the type of operation performed. In case encoding is performed, the system must also store the type of encoding used and a map from the encoded values to the original values.
-
-b. The system must be able to retrieve preprocessing operations that match user-defined requirements, i.e. performed on a specific column, which type of operation has been performed, which column has been derived from it, which type of encoding has been used (if applicable).
-
-### c. Encoding
-
-i. The system must be able to perform data binning on a numerical column, based on the binning threshold values provided by the user, and to create a new column with the corresponding bin indexes. The threshold values can be defined for sample sub-groups, where the grouping is performed based on the value of another column.
-
+<ol type="a">
+  <li>The system must be able to store the preprocessing operations performed on the data, with a reference to the name of the column(s) the operation has been performed on, the name of the resulting column(s), the type of operation performed. In case encoding is performed, the system must also store the type of encoding used and a map from the encoded values to the original values.</li>
+  <li>The system must be able to retrieve preprocessing operations that match user-defined requirements, i.e. performed on a specific column, which type of operation has been performed, which column has been derived from it, which type of encoding has been used (if applicable).</li>
+  <li>*Encoding*
+    <ol type="i">
+      <li>The system must be able to perform data binning on a numerical column, based on the binning threshold values provided by the user, and to create a new column with the corresponding bin indexes. The threshold values can be defined for sample sub-groups, where the grouping is performed based on the value of another column.
+</li>
+      <li>Tea</li>
+      <li>Milk</li>
+    </ol>
+  </li>
+</ol>
+i. 
 ii. The system must be able to perform the One Hot encoding of a categorical column and to create a new column with the encoded values.
 
 iii. The system must be able to perform the Ordinal encoding of a categorical column and to create a new column with the encoded values.
